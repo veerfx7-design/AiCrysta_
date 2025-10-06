@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crysta - Clarity from every corner of AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .logo h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+        }
+
+        .search-box button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #764ba2;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 20px 0;
+        }
+
+        .results-section {
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+        }
+
+        .ai-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .ai-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .ai-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .ai-header h3 {
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+        .response-box {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 200px;
+            margin-bottom: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .btn-save {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-share {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-explore {
+            background: #ffc107;
+            color: black;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .ai-results {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>AI CRYSTA</h1>
+                <div class="tagline">Clarity from every corner of AI</div>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search Anything...">
+                    <button onclick="searchAI()">Search</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="divider"></div>
+
+        <section class="results-section">
+            <h2 class="section-title">AI Responses</h2>
+            
+            <div class="ai-results">
+                <!-- ChatGPT Card -->
+                <div class="ai-card">
+                    <div class="ai-header">
+                        <h3>ChatGPT</h3>
+                    </div>
+                    <div class="response-box" id="chatgptResponse">
+                        Response from ChatGPT will appear here...
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-save" onclick="saveResponse('chatgpt')">Save</button>
+                        <button class="btn btn-share" onclick="shareResponse('chatgpt')">Share</button>
+                    </div>
+                </div>
+
+                <!-- Gemini Card -->
+                <div class="ai-card">
+                    <div class="ai-header">
+                        <h3>Gemini</h3>
+                    </div>
+                    <div class="response-box" id="geminiResponse">
+                        Response from Gemini will appear here...
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-save" onclick="saveResponse('gemini')">Save</button>
+                        <button class="btn btn-share" onclick="shareResponse('gemini')">Share</button>
+                    </div>
+                </div>
+
+                <!-- Perplexity Card -->
+                <div class="ai-card">
+                    <div class="ai-header">
+                        <h3>Perplexity</h3>
+                    </div>
+                    <div class="response-box" id="perplexityResponse">
+                        Response from Perplexity will appear here...
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-save" onclick="saveResponse('perplexity')">Save</button>
+                        <button class="btn btn-explore" onclick="exploreMore()">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        async function searchAI() {
+            const query = document.getElementById('searchInput').value.trim();
+            
+            if (!query) {
+                alert('Please enter a search query!');
+                return;
+            }
+
+            // Show loading states
+            showLoading();
+
+            try {
+                // In actual implementation, you'll call your backend API
+                const responses = await fetchAIResponses(query);
+                
+                // Update UI with responses
+                updateResponses(responses);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showError();
+            }
+        }
+
+        function showLoading() {
+            const loadingText = '<em>Searching... Please wait</em>';
+            document.getElementById('chatgptResponse').innerHTML = loadingText;
+            document.getElementById('geminiResponse').innerHTML = loadingText;
+            document.getElementById('perplexityResponse').innerHTML = loadingText;
+        }
+
+        function updateResponses(responses) {
+            document.getElementById('chatgptResponse').innerHTML = responses.chatgpt || 'No response';
+            document.getElementById('geminiResponse').innerHTML = responses.gemini || 'No response';
+            document.getElementById('perplexityResponse').innerHTML = responses.perplexity || 'No response';
+        }
+
+        function showError() {
+            const errorText = '<em style="color: red;">Error fetching response</em>';
+            document.getElementById('chatgptResponse').innerHTML = errorText;
+            document.getElementById('geminiResponse').innerHTML = errorText;
+            document.getElementById('perplexityResponse').innerHTML = errorText;
+        }
+
+        // Mock function - Replace with actual backend call
+        async function fetchAIResponses(query) {
+            // This is where you'll call your Node.js/Python backend
+            // For now, returning mock responses
+            return {
+                chatgpt: `ChatGPT response for: "${query}"<br><br>This is a simulated response from ChatGPT. In actual implementation, this will come from OpenAI API.`,
+                gemini: `Gemini response for: "${query}"<br><br>This is a simulated response from Google Gemini. In actual implementation, this will come from Google AI API.`,
+                perplexity: `Perplexity response for: "${query}"<br><br>This is a simulated response from Perplexity AI. In actual implementation, this will come from Perplexity API.`
+            };
+        }
+
+        function saveResponse(aiType) {
+            const response = document.getElementById(aiType + 'Response').innerText;
+            // Implement save functionality
+            alert(`${aiType} response saved!`);
+        }
+
+        function shareResponse(aiType) {
+            const response = document.getElementById(aiType + 'Response').innerText;
+            // Implement share functionality
+            alert(`Sharing ${aiType} response...`);
+        }
+
+        function exploreMore() {
+            // Implement explore functionality
+            alert('Exploring more Perplexity features...');
+        }
+
+        // Allow Enter key to trigger search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchAI();
+            }
+        });
+    </script>
+</body>
+</html>
